@@ -1,0 +1,57 @@
+﻿\chapter{Conclusiones}
+
+El desarrollo de esta tesis permitió diseñar e implementar un prototipo mecatrónico orientado a la rehabilitación de la mano, con énfasis en personas que presentan rigidez, agarrotamiento o dificultad para abrir los dedos. A partir del problema planteado, se buscó una solución que no funcionara como prótesis de uso cotidiano ni como dispositivo de asistencia permanente, sino como una herramienta para apoyar ejercicios repetitivos de apertura y cierre de la mano.
+
+El resultado principal del proyecto fue la construcción de un mecanismo capaz de movilizar los dedos mediante actuadores lineales comerciales y de incorporar retroalimentación mediante sensores resistivos de presión. Esta retroalimentación no mide la posición angular de las articulaciones ni constituye un sistema de control adaptativo clínicamente validado; sin embargo, sí permite detectar oposición durante el movimiento y establecer una lógica básica de seguridad. Esta decisión fue coherente con el alcance del prototipo, ya que permitió mantener el sistema relativamente simple y enfocado en validar el principio de funcionamiento.
+
+\section{Cumplimiento de objetivos}
+
+El objetivo general de la tesis fue desarrollar un dispositivo rehabilitador mecatrónico para asistir la apertura y cierre de la mano de forma progresiva. De manera general, este objetivo se cumplió en una etapa de prototipo funcional. Se diseñó una estructura mecánica, se fabricaron piezas mediante impresión 3D, se integraron actuadores lineales, se incorporaron sensores de presión y se armó una electrónica de prueba basada en Arduino Mega, puentes H y protoboard.
+
+En cuanto a los objetivos específicos, el primero consistía en analizar dispositivos existentes de rehabilitación de mano. La revisión del estado del arte permitió identificar distintas arquitecturas, como guantes robóticos, exoesqueletos rígidos, mecanismos con cables Bowden, sistemas neumáticos y dispositivos con retroalimentación de fuerza. Este análisis ayudó a justificar decisiones importantes del diseño, como evitar una estructura de guante cerrado, usar un mecanismo modular y priorizar una señal de presión como indicador de oposición.
+
+El segundo objetivo fue diseñar un mecanismo compatible con la mano y con la movilidad de los dedos. El proceso de diseño mostró que una solución aparentemente atractiva, como el uso de un motor con tornillo sin fin, podía volverse problemática en la implementación por fricción, vibración y falta de precisión. Esta dificultad llevó a cambiar hacia actuadores lineales comerciales, una decisión que simplificó la transmisión mecánica y permitió concentrar el trabajo en la integración del dispositivo.
+
+El tercer objetivo fue fabricar e integrar el prototipo. Esta etapa se cumplió de forma iterativa. Primero se probó un dedo impreso en PLA y PETG, lo cual permitió detectar problemas de atoramiento y tolerancias. Después se reimprimió el mecanismo en resina y se integró la mano completa. Esta evolución fue una de las aportaciones más importantes del proyecto, porque mostró que la fabricación no es una etapa secundaria, sino una parte central del desempeño de un dispositivo mecatrónico portátil.
+
+El cuarto objetivo fue incorporar sensores para registrar la oposición de los dedos. Se implementó un sensor resistivo de presión por dedo, con una lectura orientada a detectar cambios relativos durante el movimiento. Durante las pruebas se ajustaron umbrales estimados y se modificaron las resistencias del divisor de voltaje para reducir una sensibilidad excesiva de los sensores. Aunque el sistema no entrega todavía mediciones clínicas absolutas de fuerza, sí establece una base para que el dispositivo responda ante una resistencia elevada.
+
+El objetivo relacionado con las pruebas preliminares se cumplió mediante verificaciones modulares y pruebas de funcionamiento en una mano real sana, ajustada a las dimensiones del prototipo. Estas pruebas permitieron comprobar la apertura y cierre del mecanismo, realizar ajustes de comodidad y detectar fallas de integración electrónica. Sin embargo, no sustituyen una evaluación clínica ni permiten afirmar eficacia terapéutica.
+
+\section{Aportaciones del proyecto}
+
+La primera aportación del proyecto es la integración de una solución mecánica, electrónica y de fabricación en un prototipo de rehabilitación de mano. El trabajo no se limitó a un modelo CAD ni a una propuesta conceptual, sino que avanzó hasta una versión física donde fue posible observar problemas reales de material, fricción, alineación, sujeción y cableado.
+
+La segunda aportación es la identificación de una arquitectura adecuada para una primera versión funcional. Al descartar el motor con tornillo sin fin y adoptar actuadores lineales comerciales, el prototipo ganó confiabilidad y redujo la complejidad del mecanismo. Esta decisión también mostró que, para una tesis de validación tecnológica, no siempre conviene diseñar cada subsistema desde cero; en algunos casos es mejor utilizar componentes comerciales para concentrarse en el comportamiento global del dispositivo.
+
+La tercera aportación es el enfoque de sensado por presión. En lugar de usar sensores de posición, el prototipo se centra en detectar oposición de los dedos. Esto se relaciona directamente con el problema original: una mano rígida no debe abrirse de manera forzada, sino progresiva y sensible a la resistencia que presenta. Aunque se realizó un ajuste preliminar de umbrales y sensibilidad, el sistema todavía requiere calibración formal y validación; aun así, la decisión de medir presión permite orientar futuras versiones hacia una rehabilitación más segura.
+
+La cuarta aportación es la documentación del proceso de implementación. La transición de PLA/PETG a resina, el cambio de mecanismo, la prueba inicial del dedo índice y la integración posterior de la mano completa muestran una ruta de desarrollo realista. Este proceso puede ser útil para trabajos futuros, ya que permite entender qué decisiones funcionaron y cuáles generaron problemas.
+
+\section{Limitaciones}
+
+La principal limitación del proyecto es que todavía no se han realizado pruebas formales con pacientes ni una evaluación clínica del dispositivo. Las pruebas realizadas correspondieron a pruebas en casa y de funcionamiento básico: revisión de movimiento, respuesta de sensores, secuencia de apertura y cierre, comodidad inicial y detección de fallas mecánicas o eléctricas. Por lo tanto, las conclusiones deben entenderse como conclusiones de diseño e implementación, no como evidencia terapéutica. El prototipo muestra factibilidad mecánica y electrónica, pero aún no permite afirmar eficacia rehabilitadora.
+
+Otra limitación importante es que la calibración de los sensores de presión fue preliminar. En esta versión, las lecturas permiten identificar variaciones relativas y se ajustaron umbrales de operación con base en pruebas iniciales, pero no se traducen directamente a valores clínicos de fuerza. Para futuras pruebas será necesario establecer un procedimiento de calibración por sensor, registrar valores de reposo y definir umbrales seguros de operación con mayor rigor.
+
+También existen limitaciones ergonómicas. Aunque se incorporaron velcro y foami para mejorar el ajuste y evitar molestias, el dispositivo todavía requiere adaptación a diferentes tamaños y condiciones de mano. Una versión posterior debería considerar medidas antropométricas, modularidad por tallas o piezas personalizadas para cada usuario.
+
+Finalmente, la electrónica se encuentra en etapa de prototipo. El uso de Arduino Mega, protoboard y puentes H permitió validar el funcionamiento, pero no representa una integración compacta ni robusta. Para acercar el sistema a un dispositivo portátil sería necesario diseñar una placa electrónica, ordenar el cableado y colocar los componentes en una carcasa, idealmente sobre el antebrazo.
+
+\section{Trabajo futuro}
+
+El siguiente paso natural del proyecto es diseñar y ejecutar un protocolo de pruebas más sistemático. En el corto plazo, este protocolo puede partir de las pruebas caseras ya realizadas y ampliarse con mediciones de repetibilidad, carrera de los actuadores, respuesta de los sensores, comportamiento ante diferentes niveles de oposición y comodidad general durante ciclos breves de uso. Estas pruebas permitirán detectar problemas de ensamble, cableado, fricción o lectura antes de avanzar hacia evaluaciones con personas externas al desarrollo.
+
+A corto y mediano plazo, el trabajo futuro más importante será realizar pruebas con pacientes reales que presenten rigidez, agarrotamiento o limitaciones de apertura de la mano. Dichas pruebas deberán realizarse con autorización, supervisión adecuada y criterios de seguridad claros, ya que solo mediante una evaluación con usuarios reales será posible determinar si el dispositivo resulta cómodo, seguro y potencialmente útil en un contexto de rehabilitación.
+
+También será necesario mejorar el sistema de control. Una primera mejora sería ajustar los umbrales de presión de forma más ordenada y registrar datos durante cada ciclo de apertura y cierre. En etapas posteriores podría explorarse una estrategia de control más avanzada, pero solo después de contar con mediciones confiables y un prototipo mecánicamente estable.
+
+Otra línea de trabajo futuro es la compactación del sistema electrónico. Una placa diseñada específicamente para el dispositivo permitiría reducir tamaño, mejorar conexiones y facilitar el montaje en una carcasa. Esta carcasa podría ubicarse en el antebrazo para distribuir mejor el peso y hacer que la mano quede más libre.
+
+Finalmente, sería conveniente mantener una documentación técnica mínima pero clara del prototipo. Para esta versión, el código de Arduino se conserva en un repositorio de GitHub, mientras que los anexos incluyen diagramas de flujo y el diagrama de conexiones para facilitar la comprensión de la lógica electrónica principal del sistema. Los modelos exactos de componentes, materiales y decisiones de fabricación se documentan dentro del capítulo de implementación, donde se relacionan directamente con el funcionamiento físico del dispositivo.
+
+\section{Cierre}
+
+En conclusión, esta tesis desarrolló una base funcional para un dispositivo rehabilitador mecatrónico de mano. El prototipo integra diseño mecánico, fabricación 3D, actuadores lineales, sensores de presión y una electrónica de control básica. Aunque todavía requiere pruebas clínicas, calibración y mejoras de integración, el trabajo realizado demuestra la factibilidad de un mecanismo portátil para asistir movimientos progresivos de apertura y cierre de los dedos.
+
+Más allá del prototipo construido, el valor del proyecto está en haber convertido una necesidad concreta en una solución técnica iterativa. La experiencia mostró que el diseño de un dispositivo de rehabilitación no depende únicamente de mover una articulación, sino de hacerlo con cuidado, comodidad, seguridad y capacidad de adaptación. Esa será la base para continuar el desarrollo del dispositivo en futuras versiones.

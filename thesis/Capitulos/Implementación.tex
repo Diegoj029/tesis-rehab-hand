@@ -1,0 +1,241 @@
+﻿\chapter{Implementación}
+
+Una vez definidos los criterios de diseño mecánico y la arquitectura general del dispositivo, la siguiente etapa consistió en materializar el prototipo físico. La implementación no se limitó a seleccionar componentes comerciales: implicó traducir el modelo CAD en piezas imprimibles, integrar sensores resistivos en puntos de contacto con los dedos, ubicar los actuadores de forma compatible con la anatomía de la mano y preparar un sistema capaz de ejecutar ciclos de apertura y cierre con retroalimentación de presión.
+
+El objetivo de este capítulo es describir cómo se llevó el diseño conceptual a un prototipo funcional. A diferencia de los capítulos anteriores, aquí se enfatizan las decisiones prácticas de construcción: qué elementos se incorporaron, cómo se ensamblaron y qué limitaciones aparecieron durante la integración. Esta distinción es importante porque, en dispositivos portátiles para rehabilitación, el desempeño final depende tanto de la teoría de diseño como de la forma en que los componentes conviven físicamente sobre la mano del usuario \cite{maciejasz2014survey, heo2016current}.
+
+La implementación tuvo un carácter iterativo. Primero se fabricó un dedo de prueba con piezas impresas en PLA y PETG, acompañado de un motor con tornillo sin fin para evaluar la conversión de movimiento rotacional a lineal. Esa versión permitió observar físicamente el tamaño del mecanismo y la forma en que se transmitía el movimiento, pero también mostró limitaciones importantes de precisión, fricción y atascamiento. A partir de esa experiencia se cambió la arquitectura hacia actuadores lineales comerciales y se reimprimió el mecanismo completo en resina, lo que permitió obtener piezas con mejor definición y un funcionamiento más estable.
+
+\section{Alcance de la implementación}
+
+El prototipo implementado corresponde a un dispositivo rehabilitador portátil para asistir ejercicios de apertura y cierre de la mano. Su propósito no es sustituir una terapia clínica ni funcionar como una prótesis de uso cotidiano, sino servir como una plataforma mecatrónica inicial para movilizar los dedos de manera controlada y observar la oposición ejercida por la mano mediante sensores de presión.
+
+En esta etapa se priorizó que el sistema pudiera:
+
+\begin{itemize}
+    \item sujetarse sobre la mano sin requerir un guante cerrado;
+    \item integrar un sensor resistivo de presión por dedo;
+    \item accionar mecánicamente los dedos mediante actuadores lineales comerciales;
+    \item permitir movimientos repetitivos de apertura y cierre;
+    \item detener o suavizar el avance cuando se detectara una oposición elevada;
+    \item conservar una estructura modular, ajustable y fabricable mediante impresión 3D.
+\end{itemize}
+
+La implementación se orientó a validar la factibilidad del mecanismo y la integración de componentes, no a caracterizar clínicamente la fuerza de la mano. Por esta razón, las mediciones de presión se utilizaron como señales relativas de oposición y no como mediciones absolutas de fuerza terapéutica. Esta decisión es consistente con el uso de sensores compactos en prototipos portátiles, donde la señal puede ser útil para detectar contacto, variación de carga o resistencia, aun cuando requiera calibración adicional para aplicaciones clínicas \cite{ren2019wearable, cappello2021haptic}.
+
+\section{Requisitos funcionales}
+
+Los requisitos funcionales se definieron a partir del problema planteado en la tesis: asistir la rehabilitación de manos con rigidez, agarrotamiento o limitaciones para abrir los dedos. En consecuencia, el dispositivo debía favorecer la extensión gradual de las falanges sin forzar la mano de manera brusca.
+
+El primer requisito fue permitir ciclos de apertura y cierre. La apertura es el movimiento principal de interés, ya que el caso de inspiración del proyecto corresponde a una mano que tendía a permanecer cerrada en forma de garra. Sin embargo, el cierre parcial también resulta necesario para que el ejercicio sea repetitivo y progresivo: el dispositivo abre la mano, permite un regreso controlado y vuelve a iniciar el movimiento con una amplitud mayor o más estable, de acuerdo con la respuesta detectada.
+
+El segundo requisito fue incorporar retroalimentación sensorial durante el movimiento. Para ello se emplearon sensores resistivos de presión colocados en los dedos. La intención no fue medir la posición angular de las articulaciones, sino registrar cuánto se opone la mano al movimiento aplicado. Si durante la apertura se detecta una presión elevada, el sistema interpreta que existe resistencia y evita seguir abriendo con la misma intensidad. De esta forma, la señal del sensor funciona como un criterio de seguridad y progresión.
+
+El tercer requisito fue mantener la modularidad. Una mano con rigidez o deformación no siempre puede introducirse fácilmente en un guante, por lo que se optó por piezas independientes y sujeciones ajustables. Este enfoque permite colocar el dispositivo de forma más flexible y facilita modificar, reemplazar o rediseñar módulos particulares sin rehacer todo el sistema. La modularidad también es conveniente para prototipos impresos en 3D, porque cada pieza puede iterarse por separado.
+
+El cuarto requisito fue reducir el volumen y la complejidad mecánica. Después de la etapa de diseño descrita en el capítulo anterior, se decidió utilizar actuadores lineales comerciales en lugar de mantener el sistema de motor con tornillo sin fin. Esta decisión redujo la fricción, disminuyó la vibración y simplificó el ensamble, factores especialmente relevantes en un dispositivo que se coloca directamente sobre la mano del usuario.
+
+\section{Componentes principales del prototipo}
+
+La implementación del prototipo se realizó con una combinación de piezas impresas en 3D, sensores resistivos FSR402, actuadores lineales comerciales de 12 V con carrera de 30 mm, un Arduino Mega como unidad de lectura y control, y módulos de puente H L298N para manejar la etapa de potencia de los actuadores. Estos componentes se seleccionaron porque permitían construir una versión funcional y modificable del sistema sin requerir una tarjeta electrónica definitiva ni actuadores diseñados desde cero.
+
+\subsection{Estructura impresa en 3D}
+
+La estructura mecánica del prototipo se fabricó a partir de piezas modeladas en Fusion 360 y preparadas para impresión 3D. El uso de CAD permitió ajustar la geometría de los módulos antes de fabricarlos, revisar interferencias entre componentes y generar los archivos necesarios para producir las piezas físicas \cite{autodesk2026fusion}. Esta etapa conectó directamente el diseño mecánico con la implementación, ya que cada cambio en la geometría tenía implicaciones en la comodidad, el peso, el montaje de los actuadores y la ubicación de sensores.
+
+Las piezas principales se concibieron como soportes parciales para los dedos y la zona dorsal de la mano. En lugar de cubrir completamente la mano, la estructura se planteó como una base sobre la cual pudieran colocarse actuadores, guías, uniones y elementos de sujeción. Este enfoque evitó encerrar la mano en una geometría rígida y permitió conservar cierta tolerancia ante diferencias anatómicas entre usuarios.
+
+Para la fabricación se consideró la rigidez de las piezas, la facilidad de impresión y la posibilidad de realizar modificaciones rápidas. En un prototipo temprano, materiales como PLA y PETG resultan útiles por su disponibilidad, bajo costo y rapidez para fabricar iteraciones. Sin embargo, el mecanismo propuesto requería superficies con mejor definición y tolerancias más controladas, especialmente en las zonas de deslizamiento y unión entre piezas.
+
+El prototipo final se fabricó en resina debido a que ofreció mayor precisión dimensional y mejor acabado superficial. Esta diferencia fue relevante porque el funcionamiento del mecanismo dependía de que las piezas se movieran sin atorarse. En las versiones de PLA y PETG, aun después de lijar algunas zonas, la fricción seguía siendo suficiente para afectar el movimiento. En cambio, la impresión en resina permitió obtener geometrías más limpias, con menor interferencia entre componentes y mejor repetibilidad en el ensamble.
+
+En zonas donde se requiere contacto directo con la mano, la rigidez del material impreso se complementó con elementos blandos. Por esta razón, el interior del dispositivo se forró con foami, de modo que la estructura no presionara directamente la piel ni generara molestias durante el uso. La selección final de materiales, por tanto, no respondió solo a criterios mecánicos, sino también a comodidad, seguridad y facilidad de prueba.
+
+\subsection{Sensores resistivos de presión}
+
+La retroalimentación del prototipo se implementó mediante sensores resistivos de presión, comúnmente utilizados para detectar cambios de carga en superficies pequeñas. Estos sensores modifican su resistencia eléctrica cuando se aplica presión sobre su área sensible, lo que permite convertir una interacción mecánica en una señal eléctrica que puede ser leída por el sistema de control.
+
+En el prototipo se consideró un sensor por dedo. Esta distribución permite identificar de manera individual qué dedo presenta mayor oposición durante el movimiento, en lugar de depender de una sola medición global. La señal de cada sensor se utiliza como indicador relativo: una lectura mayor sugiere mayor contacto o resistencia, mientras que una lectura menor indica menor oposición. Este uso es suficiente para una primera implementación de seguridad y progresión, aunque no reemplaza una medición calibrada de fuerza.
+
+La colocación de los sensores es un aspecto crítico. Si el sensor queda en una zona sin contacto estable, la lectura puede ser intermitente; si queda demasiado comprimido desde el inicio, puede saturarse y perder sensibilidad ante cambios durante el movimiento. Por ello, la integración mecánica debe asegurar que el sensor esté protegido, alineado con la zona de contacto y sujeto sin generar presión permanente excesiva. La literatura sobre exoesqueletos de mano destaca precisamente que la calidad de la retroalimentación depende tanto del tipo de sensor como de su integración física con el mecanismo \cite{koo2019force, cappello2021haptic}.
+
+\subsection{Actuadores lineales comerciales}
+
+Para producir el movimiento de apertura y cierre se implementaron actuadores lineales comerciales. La decisión de utilizar actuadores ya integrados surgió después de evaluar una alternativa basada en motores y tornillos sin fin. Aunque el tornillo sin fin ofrecía una conversión directa de movimiento rotacional a lineal, en la práctica aumentaba la fricción, generaba vibración y complicaba la integración sobre la mano. Los actuadores lineales comerciales permitieron concentrar el trabajo de implementación en la integración mecánica y electrónica del dispositivo, en lugar de diseñar desde cero cada etapa de transmisión.
+
+Los actuadores se ubicaron en la parte superior de la mano, sobre la zona dorsal de la palma. Esta posición libera la cara palmar, evita interferir directamente con la superficie de agarre y facilita conducir el movimiento hacia los dedos mediante uniones mecánicas. Además, colocar los actuadores en el dorso permite distribuir mejor el volumen del sistema, ya que la palma y la cara interna de los dedos suelen requerirse para contacto, soporte o sensado.
+
+En esta configuración, cada actuador empuja o retrae un elemento mecánico asociado al movimiento de los dedos. El objetivo no es aplicar una fuerza máxima, sino generar desplazamientos graduales y repetibles. En rehabilitación, un accionamiento excesivo puede resultar contraproducente; por ello, el sistema debe trabajar con movimientos controlados y con una lógica de respuesta ante oposición detectada.
+
+\subsection{Sujeción y ajuste}
+
+El sistema de sujeción se planteó mediante cintas ajustables, como velcro o elementos equivalentes, para permitir la colocación del dispositivo sin exigir una postura inicial perfecta de la mano. Esta decisión es especialmente importante cuando el usuario presenta rigidez, dolor o deformidad, ya que un mecanismo demasiado cerrado puede ser difícil de colocar y retirar.
+
+Las sujeciones cumplen tres funciones. Primero, mantienen las piezas en posición durante el movimiento. Segundo, permiten adaptar el prototipo a variaciones en el tamaño de la mano. Tercero, ayudan a evitar que la fuerza del actuador se pierda por desplazamientos de la estructura. Si la base del dispositivo se mueve antes que el dedo, el mecanismo deja de transferir adecuadamente el movimiento. Por esta razón, la sujeción no debe entenderse como un elemento secundario, sino como parte funcional del sistema.
+
+Además del velcro, se incorporó foami en las zonas internas de contacto. Este recubrimiento funciona como una interfaz blanda entre la pieza rígida y la mano del usuario. Su propósito es distribuir mejor la presión, reducir puntos duros y evitar que la resina o las aristas de las piezas impresas lastimen durante los ciclos de apertura y cierre. Este tipo de solución es sencilla, pero importante en un prototipo destinado a colocarse directamente sobre una mano con posible sensibilidad o dolor.
+
+En la versión actual, el ajuste se concentra en la mano y los dedos. Sin embargo, una mejora natural sería diseñar una caja o soporte para colocar los componentes electrónicos en el antebrazo. Esto permitiría liberar la mesa de trabajo, ordenar el cableado y acercar el sistema a un formato verdaderamente portátil. Para esta tesis, el objetivo principal fue verificar el funcionamiento del mecanismo; por ello, la integración de una carcasa compacta se considera una mejora posterior.
+
+\section{Fabricación y preparación de piezas}
+
+La fabricación de las piezas siguió un flujo iterativo: modelado en CAD, revisión de ensamble, impresión 3D, prueba física y ajuste del diseño. En cada iteración se buscaron mejoras en el tamaño de los soportes, la ubicación de los componentes y la facilidad de montaje.
+
+Antes de imprimir, los componentes se revisaron para asegurar que contaran con espacios adecuados para tornillos, ranuras de sujeción, pasos de cableado y zonas de apoyo. Este paso fue importante porque los componentes electrónicos y mecánicos no solo deben caber dentro del diseño, sino también poder instalarse, reemplazarse y conectarse sin dañar la estructura.
+
+La primera validación física no se hizo con la mano completa, sino con un solo dedo. Se eligió comenzar con el dedo índice porque permitía evaluar el movimiento básico del mecanismo sin multiplicar de inmediato las fuentes de error. En esa etapa se imprimió un dedo en PLA y PETG, y se probó el concepto de accionamiento mediante motor con tornillo sin fin. Esta prueba fue útil porque permitió comprobar que el mecanismo podía transmitir movimiento, pero también evidenció que la precisión de fabricación no era suficiente para obtener un deslizamiento fluido.
+
+\begin{figure}[!htbp]
+\centering
+\IfFileExists{Imagenes/prototipo-dedo-pla-tornillo-sinfin.jpeg}{%
+    \includegraphics[width=0.74\textwidth]{prototipo-dedo-pla-tornillo-sinfin.jpeg}%
+}{%
+    \fbox{%
+    \begin{minipage}[c][0.27\textheight][c]{0.78\textwidth}
+    \centering
+    Placeholder: dedo hecho con PLA y motor con tornillo sin fin
+    \end{minipage}}%
+}
+\caption{Primer prototipo de dedo impreso en PLA con accionamiento mediante motor y tornillo sin fin.}
+\label{fig:dedo-pla-tornillo-sinfin}
+\end{figure}
+
+Una vez impresas las piezas iniciales, se verificó el ajuste físico con los actuadores y sensores. En esta etapa aparecieron diferencias entre el modelo digital y el comportamiento real: tolerancias de impresión, pequeñas deformaciones, holguras, rigidez del material e interferencias no evidentes en pantalla. Aunque se lijaron algunas superficies para reducir rozamientos, el mecanismo seguía atorándose y presentaba fricción elevada. Este resultado llevó a replantear tanto la selección de material como el tipo de accionamiento.
+
+\begin{figure}[!htbp]
+\centering
+\IfFileExists{Imagenes/implementacion-petg-vs-resina.jpeg}{%
+    \includegraphics[width=0.74\textwidth]{implementacion-petg-vs-resina.jpeg}%
+}{%
+    \fbox{%
+    \begin{minipage}[c][0.27\textheight][c]{0.78\textwidth}
+    \centering
+    Placeholder: detalle comparativo de pieza impresa en PETG y pieza impresa en resina
+    \end{minipage}}%
+}
+\caption{Comparación de acabado y definición entre una pieza impresa en PETG y una pieza impresa en resina.}
+\label{fig:petg-vs-resina}
+\end{figure}
+
+Después de esta prueba se cambió a actuadores lineales comerciales y se reimprimieron las piezas en resina. Este cambio resolvió dos problemas de manera simultánea. Por un lado, los actuadores comerciales redujeron la complejidad de la transmisión mecánica. Por otro, la resina permitió obtener piezas con mayor definición, lo que redujo el atoramiento entre componentes. Con estas mejoras se logró primero el funcionamiento del dedo índice y, una vez validado el principio de movimiento, se extendió la implementación a la mano completa.
+
+\begin{figure}[!htbp]
+\centering
+\IfFileExists{Imagenes/implementacion-mano-completa-armada.jpeg}{%
+    \includegraphics[width=0.78\textwidth]{implementacion-mano-completa-armada.jpeg}%
+}{%
+    \fbox{%
+    \begin{minipage}[c][0.30\textheight][c]{0.82\textwidth}
+    \centering
+    Placeholder: mano completa armada con actuadores lineales comerciales
+    \end{minipage}}%
+}
+\caption{Prototipo completo armado después de validar el funcionamiento inicial en el dedo índice.}
+\label{fig:mano-completa-armada}
+\end{figure}
+
+El proceso de fabricación también permitió separar las piezas que debían permanecer rígidas de aquellas que requerían contacto cómodo con la mano. Para evitar molestias, el dispositivo debe minimizar bordes filosos, puntos de presión concentrada y elementos salientes en contacto directo con la piel. Esta consideración proviene tanto de la lógica de diseño de dispositivos portátiles como de criterios prácticos revisados durante la formación en prótesis externas y dispositivos personalizados \cite{p4hbionics2026diplomados}.
+
+\section{Integración de sensores}
+
+La integración de sensores se realizó considerando que la lectura debía reflejar la oposición de cada dedo al movimiento. Por ello, los sensores se colocaron en zonas donde el dedo pudiera ejercer presión durante la apertura o cierre asistido. La ubicación definitiva depende de la geometría del módulo y del punto donde el dedo entra en contacto con la estructura.
+
+El sensor resistivo requiere un acondicionamiento eléctrico sencillo para convertirse en una señal utilizable. En términos generales, se conecta como parte de un divisor de voltaje, de modo que los cambios de resistencia produzcan cambios de voltaje medibles. Esta señal puede leerse mediante una entrada analógica del sistema electrónico y compararse con umbrales definidos durante las pruebas.
+
+Durante la integración se hizo una calibración preliminar de sensibilidad. A partir de las pruebas de contacto se colocaron valores estimados para los umbrales de lectura y se ajustaron las resistencias fijas del divisor de voltaje para que la respuesta de los sensores fuera más útil. En las primeras conexiones, los sensores eran demasiado sensibles: con un contacto muy ligero podían activar la respuesta del sistema y provocar el cierre de la mano. Después de ajustar el circuito, las resistencias asociadas a los sensores quedaron en 670~\(\Omega\), lo que permitió obtener una lectura menos abrupta y más adecuada para detectar oposición durante el movimiento.
+
+La lectura de presión debe interpretarse con cuidado. Un valor alto no necesariamente significa que el usuario está ejerciendo una fuerza voluntaria elevada; también puede deberse a una mala colocación, a que la pieza quedó demasiado apretada o a que el sensor está comprimido por la propia estructura. Por ello, antes de operar el mecanismo completo es necesario registrar lecturas de reposo y verificar que cada sensor responda cuando se aplica presión manual en su zona sensible.
+
+En esta tesis, la señal de los sensores se utiliza como retroalimentación práctica para evitar movimientos excesivos. Si durante la apertura se detecta una oposición mayor a la esperada, el sistema puede reducir el avance, detener el movimiento o regresar ligeramente. Este comportamiento permite que el ejercicio sea progresivo sin afirmar que existe un control adaptativo clínicamente validado.
+
+\begin{figure}[!htbp]
+\centering
+\IfFileExists{Imagenes/diagrama-fritzing-circuito-completo.png}{%
+    \includegraphics[width=0.82\textwidth]{diagrama-fritzing-circuito-completo.png}%
+}{%
+    \fbox{%
+    \begin{minipage}[c][0.30\textheight][c]{0.84\textwidth}
+    \centering
+    Placeholder: diagrama del circuito con microcontrolador, sensores y puentes H
+    \end{minipage}}%
+}
+\caption{Diagrama general del circuito de lectura de sensores y accionamiento de actuadores.}
+\label{fig:diagrama-circuito}
+\end{figure}
+
+\section{Integración de actuadores}
+
+La integración de actuadores consistió en fijar los actuadores lineales a la estructura dorsal y conectarlos con los elementos móviles del mecanismo. La ubicación dorsal permitió mantener una trayectoria de empuje más ordenada y liberar la parte interna de la mano. Además, facilitó el mantenimiento, ya que los actuadores quedan visibles y accesibles durante las pruebas.
+
+Para que el movimiento sea útil, el actuador debe estar alineado con la dirección de desplazamiento del mecanismo. Una mala alineación puede generar fuerzas laterales, fricción adicional o torsión en las piezas impresas. Por esta razón, durante el ensamble se revisó que la carrera del actuador no chocara con la estructura y que su movimiento no obligara a las falanges a seguir trayectorias incómodas.
+
+La carrera disponible del actuador también condiciona la amplitud del movimiento. En el prototipo se utilizó una carrera de 30 mm, por lo que la geometría del mecanismo debía convertir ese desplazamiento lineal en un movimiento útil de apertura y cierre sin exceder un rango seguro para los dedos. Si la carrera es demasiado corta, el dispositivo no logra abrir suficientemente los dedos; si es demasiado larga o no se limita correctamente, puede forzar la mano. En el prototipo, la retroalimentación de presión ayuda a moderar este riesgo, pero el diseño mecánico debe incorporar límites físicos y una geometría prudente desde el inicio.
+
+El cambio desde el sistema con tornillo sin fin hacia actuadores lineales comerciales tuvo una consecuencia importante: el prototipo se volvió más simple de ensamblar y probar. Al reducir componentes de transmisión, también se redujeron posibles fuentes de juego mecánico, vibración y pérdida de energía. Esta simplificación favorece el objetivo de la tesis, que es demostrar un mecanismo rehabilitador funcional y no desarrollar un actuador desde cero.
+
+\section{Integración electrónica}
+
+La implementación electrónica se realizó como un prototipo de validación, no como una tarjeta final de producto. El circuito se armó en protoboard y se conectó al microcontrolador, que funciona como unidad de lectura y control. Esta plataforma permitió disponer de varias entradas analógicas para los sensores y suficientes salidas de control para manejar los actuadores mediante puentes H.
+
+Los sensores se conectaron mediante divisores de voltaje, de modo que el microcontrolador pudiera leer variaciones analógicas asociadas a cambios de presión. Los actuadores, por su parte, no se conectaron directamente al microcontrolador, sino a través de los puentes H. Esta separación es necesaria porque la tarjeta de control no está diseñada para suministrar directamente la corriente requerida por los actuadores. El puente H permite controlar la dirección de movimiento del actuador y manejar la etapa de potencia de manera independiente.
+
+En la versión actual, el circuito permanece en una configuración de prueba. Esto significa que los cables, puentes H, protoboard y tarjeta de control se encuentran visibles y no integrados dentro de una carcasa. Esta decisión fue adecuada para la tesis porque permitió verificar el funcionamiento, modificar conexiones con facilidad y depurar el comportamiento del sistema sin fabricar una placa definitiva. El código utilizado para controlar los actuadores y leer los sensores se encuentra disponible en el repositorio de GitHub del proyecto: \url{https://github.com/Diegoj029/tesis-rehab-hand.git}. Esta decisión permite mantener el código en un espacio versionado, facilitar su modificación y conservar en los apéndices una descripción gráfica de la lógica implementada.
+
+\begin{figure}[!htbp]
+\centering
+\IfFileExists{Imagenes/circuito-fisico-protoboard.jpeg}{%
+    \includegraphics[width=0.78\textwidth]{circuito-fisico-protoboard.jpeg}%
+}{%
+    \fbox{%
+    \begin{minipage}[c][0.30\textheight][c]{0.82\textwidth}
+    \centering
+    Placeholder: circuito armado físicamente en protoboard con microcontrolador y puentes H
+    \end{minipage}}%
+}
+\caption{Circuito físico armado en protoboard para la validación del prototipo.}
+\label{fig:circuito-armado}
+\end{figure}
+
+Para una versión posterior, el circuito podría migrarse a una placa impresa diseñada específicamente para el dispositivo. Esto reduciría el volumen, mejoraría la organización del cableado y aumentaría la robustez mecánica del sistema. Además, una placa dedicada facilitaría integrar conectores para sensores, actuadores y alimentación, así como montar el conjunto dentro de una caja en el antebrazo. En esta etapa, sin embargo, la prioridad fue demostrar el principio de funcionamiento antes de compactar la electrónica.
+
+\section{Ensamble del prototipo}
+
+El ensamble se realizó en una secuencia que permitiera probar cada subsistema antes de integrar el dispositivo completo. Primero se revisaron las piezas impresas y se retiraron excedentes de material que pudieran interferir con el montaje. Después se colocaron los actuadores en la base dorsal y se verificó que pudieran extenderse y retraerse sin rozar con otros elementos.
+
+La secuencia de integración siguió el mismo criterio de reducción de riesgo empleado durante la fabricación. En lugar de ensamblar directamente la mano completa, se probó primero el dedo índice. Esta prueba permitió ajustar la relación entre actuador, pieza móvil, sensor y sujeción. Una vez que el dedo índice funcionó de manera aceptable, el mismo principio se replicó en el resto de la mano.
+
+Posteriormente se instalaron los sensores en los módulos correspondientes a cada dedo. En esta etapa se cuidó que los cables no quedaran sometidos a tensión directa durante el movimiento. El cableado debe permitir la movilidad del mecanismo sin desprender sensores ni limitar la carrera del actuador. En prototipos portátiles, el manejo de cables suele ser una fuente importante de fallas, por lo que conviene sujetarlos a la estructura y dejar holguras controladas.
+
+Una vez integrados actuadores y sensores, se colocaron las sujeciones ajustables. La prueba de colocación sobre la mano permitió revisar tres aspectos: que el dispositivo pudiera ponerse sin dolor, que permaneciera estable durante el movimiento y que los sensores registraran cambios cuando los dedos ejercían oposición.
+
+Finalmente, se realizaron pruebas de movimiento sin carga y con contacto gradual. Las pruebas sin carga permiten detectar problemas mecánicos básicos, como piezas que se atoran o actuadores mal alineados. Las pruebas con contacto permiten observar cómo responde el sistema cuando los dedos se oponen al movimiento. Esta separación de pruebas reduce el riesgo de forzar la mano durante los primeros ensayos.
+
+Durante el ensamble completo se observó también la importancia de ordenar los componentes externos. Mientras el mecanismo de la mano ya podía funcionar, la electrónica seguía apoyada en una superficie externa. Esto es aceptable para una validación de tesis, pero no para un producto final portátil. Por ello, la integración física del circuito y el diseño de una carcasa para antebrazo quedan como mejoras claras para futuras versiones.
+
+\section{Funcionamiento implementado}
+
+El funcionamiento general del prototipo se basa en ciclos de apertura y cierre. Durante la apertura, los actuadores desplazan el mecanismo para extender progresivamente los dedos. Mientras ocurre este movimiento, los sensores resistivos registran la presión generada por la interacción entre el dedo y la estructura.
+
+Si la presión registrada se mantiene dentro de un rango aceptable, el movimiento puede continuar. Si la presión aumenta por encima del umbral definido, el sistema interpreta que existe oposición significativa y evita seguir abriendo con la misma intensidad. Dependiendo de la programación, la respuesta puede consistir en detener momentáneamente el movimiento, retroceder ligeramente o continuar con incrementos más pequeños.
+
+Después de cada apertura, el sistema permite un cierre parcial o un retorno controlado. Este cierre no busca forzar la mano hacia una postura cerrada, sino reiniciar el ciclo de rehabilitación. La lógica de abrir, cerrar parcialmente y volver a abrir permite trabajar de forma progresiva, especialmente cuando la mano no puede alcanzar una extensión completa desde el inicio.
+
+Este funcionamiento corresponde a una estrategia de control sencilla basada en umbrales de presión. No se considera un control adaptativo en sentido estricto, ya que no estima parámetros del usuario ni modifica un modelo dinámico interno. Sin embargo, sí incorpora retroalimentación directa de los sensores para proteger al usuario y ajustar la ejecución inmediata del movimiento.
+
+\section{Limitaciones de la implementación}
+
+La implementación alcanzada permitió integrar estructura, actuadores y sensores en un prototipo coherente, pero conserva limitaciones propias de una primera versión. La más importante es que los sensores resistivos de presión no entregan por sí mismos una medición clínica precisa de fuerza. Para obtener valores absolutos confiables sería necesario realizar una calibración formal de cada sensor, controlar la superficie de contacto y validar las lecturas con instrumentos externos.
+
+Otra limitación es la ausencia de medición directa de posición. El dispositivo no sabe con precisión el ángulo de cada articulación ni la extensión exacta alcanzada por cada dedo. Esta decisión simplifica el prototipo y coincide con el enfoque de la tesis, pero limita el análisis cuantitativo del movimiento. En trabajos futuros podría incorporarse medición de posición si se desea evaluar rango articular o cerrar un lazo de control más avanzado.
+
+También existe una limitación ergonómica. Aunque las sujeciones ajustables facilitan la colocación, el dispositivo debe adaptarse a manos con tamaños, rigidez y deformidades distintas. Un prototipo impreso en 3D puede requerir rediseños personalizados para usuarios específicos. Esta necesidad de personalización no es una falla del concepto, sino una característica habitual en dispositivos portátiles de rehabilitación y asistencia \cite{papi2020smart, heo2016current}.
+
+Finalmente, la integración electrónica y mecánica requiere protección adicional para uso prolongado. Cables, sensores y actuadores deben asegurarse contra tirones, golpes o movimientos repetidos. En la versión actual, la electrónica se encuentra armada en protoboard, por lo que todavía no posee la compacidad ni la robustez de una placa impresa. Para una versión posterior sería conveniente diseñar una tarjeta electrónica, carcasas, guías de cableado, conectores desmontables y una rutina de calibración formal y repetible. Estas mejoras permitirían acercar el prototipo a una plataforma más robusta para pruebas sistemáticas.
+
+\section{Síntesis del capítulo}
+
+La implementación del dispositivo permitió convertir el diseño mecánico en un prototipo físico con estructura impresa en 3D, actuadores lineales comerciales, sensores resistivos de presión, sujeciones ajustables y recubrimiento interno de foami. Las decisiones tomadas durante esta etapa respondieron a restricciones reales de fabricación, comodidad, integración y seguridad.
+
+El proceso no fue lineal. Primero se probó un dedo impreso en PLA y PETG con motor y tornillo sin fin; esa etapa permitió detectar problemas de precisión, fricción y atoramiento. Posteriormente se adoptaron actuadores lineales comerciales y se reimprimió el mecanismo en resina, con lo cual se logró primero el funcionamiento del dedo índice y después la integración de la mano completa.
+
+El resultado es un sistema orientado a rehabilitación que asiste movimientos de apertura y cierre sin depender de sensores de posición ni de estrategias de control adaptativo. La retroalimentación proviene de sensores de presión colocados en los dedos, cuya función principal es detectar oposición y evitar movimientos excesivos. Con ello, el prototipo establece una base funcional para pruebas posteriores y para futuras mejoras en control, ergonomía y validación experimental.

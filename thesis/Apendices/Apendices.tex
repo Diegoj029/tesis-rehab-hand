@@ -1,0 +1,54 @@
+﻿\chapter{Apéndices}
+
+\section{Repositorio de código}
+
+El código utilizado para el control del prototipo y para la prueba por ciclos del dedo índice no se incluye directamente en este documento para mantener los apéndices más legibles y facilitar su consulta, modificación y actualización. Ambos programas se encuentran disponibles en el repositorio de GitHub del proyecto:
+
+\begin{center}
+\url{https://github.com/Diegoj029/tesis-rehab-hand.git}
+\end{center}
+
+El repositorio contiene el código principal de control de los cinco actuadores y sensores FSR402, así como el código secundario utilizado para la prueba por ciclos del dedo índice. Los diagramas de flujo de las Figuras \ref{fig:flujo-codigo-principal} y \ref{fig:flujo-prueba-ciclos-indice} resumen la lógica general de ambos programas.
+
+\section{Diagramas de flujo del código}
+
+En esta sección se presentan diagramas de flujo de la lógica implementada en los programas de control. El primer diagrama corresponde al código principal del prototipo, que controla los cinco dedos de forma independiente. El segundo diagrama corresponde a la prueba por ciclos del dedo índice, en la que se mide el tiempo necesario para alcanzar un umbral de resistencia y se utiliza ese tiempo como referencia para cinco ciclos consecutivos.
+
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.86\textheight,keepaspectratio]{diagrama-flujo-codigo-principal.png}
+\caption{Diagrama de flujo del código principal de control del prototipo.}
+\label{fig:flujo-codigo-principal}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.86\textheight,keepaspectratio]{diagrama-flujo-prueba-ciclos-indice.png}
+\caption{Diagrama de flujo del código de prueba por ciclos del dedo índice.}
+\label{fig:flujo-prueba-ciclos-indice}
+\end{figure}
+\end{landscape}
+\section{Diagrama de conexiones}
+
+En la Figura \ref{fig:diagrama-electronica-fritzing} se presenta el diagrama general de conexiones del prototipo. El esquema muestra la relación entre el Arduino Mega, los módulos de puente H L298N, los actuadores lineales de 12~V, los sensores FSR402, las resistencias de 670~\(\Omega\) y la fuente de alimentación externa. El diagrama se elaboró a partir de la arquitectura electrónica documentada en el proyecto y del código disponible en el repositorio de GitHub del prototipo.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{diagrama-fritzing-circuito-completo.png}
+\caption{Diagrama general de conexiones electrónicas del prototipo.}
+\label{fig:diagrama-electronica-fritzing}
+\end{figure}
+
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.82\textheight,keepaspectratio]{diagrama-fritzing-circuito-completo.png}
+\caption{Diagrama Fritzing de conexiones electrónicas en formato ampliado.}
+\label{fig:diagrama-electronica-fritzing-ampliado}
+\end{figure}
+\end{landscape}
+
+La fuente externa de 12~V alimenta la etapa de potencia de los actuadores a través de los módulos L298N. El Arduino Mega proporciona únicamente las señales de control: los pines PWM D4--D8 se conectan a los pines \textit{ENABLE}, mientras que los pines digitales D40--D49 controlan las entradas de dirección. Los sensores FSR402 se leen mediante las entradas analógicas A0--A4 y se conectan como divisores de voltaje con resistencias de 670~\(\Omega\). Todas las tierras del sistema deben compartir una referencia común para que las señales de control y lectura sean consistentes.

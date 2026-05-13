@@ -1,0 +1,216 @@
+﻿%----------------------------------------------------------------------------------------
+% Configuración
+%----------------------------------------------------------------------------------------
+\documentclass[11pt, oneside]{book}
+\usepackage[paperwidth=17cm, paperheight=22.5cm, bottom=2.5cm, right=2.5cm]{geometry}
+\usepackage{amssymb, amsmath, amsthm}
+\usepackage[spanish, mexico]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{enumerate, enumitem}
+\usepackage{graphicx, pgfplots, pgfplotstable, filecontents, tikz, listings, color, float}
+\usepackage{csquotes, multirow, libertine, adjustbox, threeparttable}
+\usepackage{pdflscape}
+\usepackage[nottoc]{tocbibind}
+\usepackage[numbers]{natbib}
+
+%============================================
+% Configuración de la fuente
+%============================================
+\usepackage{microtype}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont[Ligatures=TeX]{TeX Gyre Termes}
+\setsansfont[Ligatures=TeX,Scale=MatchLowercase]{TeX Gyre Heros}
+\setmathfont[Ligatures=TeX,Scale=MatchLowercase]{TeX Gyre Pagella Math}
+\setmonofont{JetBrains Mono}[
+    Contextuals = Alternate,
+    Ligatures = TeX,
+    Scale = MatchLowercase
+]
+%============================================
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    pdftitle={Dispositivo rehabilitador mecatrónico para artritis},
+    pdfauthor={Nuria Hernández Alás y Diego Pérez Reyes},
+    bookmarks=true,
+    linktocpage=true,
+    urlcolor=black,
+    citecolor = blue
+}
+
+\renewcommand{\lstlistingname}{Algoritmo}
+
+\addto\captionsspanish{
+    \renewcommand{\contentsname}
+    {Tabla de contenido}
+}
+
+\pgfplotsset{compat=newest}
+\graphicspath{{Imagenes/}}
+
+% Para eliminar guiones y justificar texto
+\tolerance=1
+\emergencystretch=\maxdimen
+\hyphenpenalty=10000
+\hbadness=10000
+\linespread{1.25}
+
+% Variables
+\newcommand{\titulo}{{DISPOSITIVO REHABILITADOR MECATRÓNICO PARA ARTRITIS}}
+\newcommand{\tesista}{{NURIA HERNÁNDEZ ALÁS Y DIEGO PÉREZ REYES}}
+\newcommand{\asesorx}{{DR. JOSÉ GUADALUPE ROMERO VELÁZQUEZ}}
+
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+% Portada
+%----------------------------------------------------------------------------------------
+\begin{titlepage}
+\begin{center}
+\textrm{\large INSTITUTO TECNOLÓGICO AUTÓNOMO DE MÉXICO}\\[1em]
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=0.7]{logo-ITAM.pdf}
+\end{center}
+\end{figure}
+
+\textrm{\LARGE \titulo}\\[2em]
+
+\textrm{\large \textbf{TESIS}}\\[2em]
+\textrm{\large QUE PARA OBTENER EL TÍTULO DE}\\[1em]
+\textrm{\large INGENIERA EN MECATRÓNICA}\\[2em]
+\textrm{\large PRESENTA}\\[2em]
+\textrm{\Large \textbf{\tesista}}\\[2em]
+\textrm{\large ASESOR: \asesorx}\\[1em]
+
+\end{center}
+\vspace*{\fill}
+\textrm{CIUDAD DE MÉXICO \hspace*{\fill} 2026}
+\end{titlepage}
+
+%----------------------------------------------------------------------------------------
+% DECLARACIÓN
+%----------------------------------------------------------------------------------------
+\thispagestyle{empty}
+\vspace*{\fill}
+\begingroup
+\noindent
+``Con fundamento en los artículos 21 y 27 de la Ley Federal del Derecho de Autor y como titular de los derechos moral y patrimonial de la obra titulada ``\textbf{\titulo}'', otorgo de manera gratuita y permanente al Instituto Tecnológico Autónomo de México y a la Biblioteca Raúl Baillères Jr., la autorización para que fijen la obra en cualquier medio, incluido el electrónico, y la divulguen entre sus usuarios, profesores, estudiantes o terceras personas, sin que pueda percibir por tal divulgación una contraprestación''.
+
+\begin{center}
+\vspace{3em}
+\textrm{\tesista}
+
+\vspace{5em}
+\begin{tabular}{c}
+\rule{22em}{0.5pt}\\[-0.2em]
+\textrm{FECHA}\\[5em]
+\rule{22em}{0.5pt}\\[-0.2em]
+\textrm{FIRMA}
+\end{tabular}
+\end{center}
+\endgroup
+\vspace*{\fill}
+
+%----------------------------------------------------------------------------------------
+% DEDICATORIA
+%----------------------------------------------------------------------------------------
+\pagestyle{empty}
+\frontmatter
+
+\chapter*{}
+\begin{flushright}
+\textit{DEDICATORIA} \\[1em]
+
+A mi abuelita Rosario,\\
+quien vivió durante muchos años con artritis\\
+y aun así llenó la casa de amor, memoria\\
+y una cocina que todos seguimos recordando.\\[1em]
+
+Me hubiera gustado tener más tiempo\\
+para sentarme otra vez a su mesa,\\
+probar los platillos que en sus últimos años\\
+ya no pudo preparar,\\
+escuchar sus historias\\
+y dedicarle esta tesis\\
+como un pequeño gesto de amor\\
+por todo lo que ella nos dio.\\[1em]
+
+Este trabajo nace también de su ausencia,\\
+de sus manos cansadas,\\
+y del deseo de que otras manos\\
+puedan abrirse con menos dolor\\
+y con más esperanza.\\[1em]
+
+\textit{Nuria}
+\end{flushright}
+
+%----------------------------------------------------------------------------------------
+% AGRADECIMIENTOS
+%----------------------------------------------------------------------------------------
+\chapter*{Agradecimientos}
+
+\section*{Nuria}
+
+Antes que nada, agradezco a Diego, mi compañero de vida. Su apoyo, paciencia y cariño sostuvieron este proceso de principio a fin; sin él, esta tesis no habría sido posible.
+
+También agradezco profundamente a mi asesor, el Dr. José Guadalupe Romero Velázquez, por su guía, paciencia y disposición durante el desarrollo de este proyecto.
+
+A Julianín, gracias por hacer mil cosas para que tuviéramos tiempo y espacio para avanzar. A Annie, por ayudarnos con los detalles finales y hacer más llevadero el cierre de este trabajo.
+
+Finalmente, agradezco a mis padres, por su amor, confianza y apoyo constante a lo largo de mi formación. Todo lo que he construido parte también de lo que ellos me han dado: raíces firmes, libertad para crecer y la certeza de que nunca he caminado sola.
+
+\section*{Diego}
+
+\textit{Espacio reservado para los agradecimientos de Diego.}
+
+
+%----------------------------------------------------------------------------------------
+% RESUMEN
+%----------------------------------------------------------------------------------------
+\chapter*{Resumen}
+
+Esta tesis presenta el diseño e implementación de un prototipo de dispositivo rehabilitador mecatrónico para mano, orientado a asistir ejercicios progresivos de apertura y cierre de los dedos en personas con rigidez, agarrotamiento o limitación de movilidad en las falanges. El sistema no busca sustituir la función natural de la mano ni actuar como prótesis, sino apoyar movimientos repetitivos y controlados para favorecer la apertura gradual sin forzar al usuario.
+
+El prototipo utiliza actuadores lineales comerciales y sensores resistivos de presión colocados en los dedos para detectar oposición durante el movimiento. Las lecturas de presión permiten limitar la apertura cuando se identifica una resistencia elevada. El sistema no utiliza sensores de posición ni control adaptativo; opera mediante una lógica sencilla de seguridad basada en umbrales.
+
+El desarrollo fue iterativo: se descartó una primera propuesta con motor y tornillo sin fin por fricción y vibración; posteriormente, se evolucionó hacia piezas impresas en resina, sujeciones ajustables y electrónica de prueba con microcontrolador, puentes H y protoboard. El resultado demuestra la factibilidad de una solución mecatrónica para rehabilitación gradual de la movilidad de los dedos.
+
+\textbf{\textit{Palabras clave:}} rehabilitación de mano, dispositivo mecatrónico, rigidez de falanges, sensores resistivos de presión, actuadores lineales, impresión 3D.
+
+%----------------------------------------------------------------------------------------
+% TABLA DE CONTENIDOS
+%----------------------------------------------------------------------------------------
+\tableofcontents
+
+%----------------------------------------------------------------------------------------
+% Tesis
+%----------------------------------------------------------------------------------------
+\mainmatter
+
+\include{Capitulos/Intro}
+\include{Capitulos/Analisis}
+\include{Capitulos/MarcoTeorico}
+\include{Capitulos/Diseño}
+\include{Capitulos/Implementación}
+\include{Capitulos/Pruebas}
+\include{Capitulos/Conclusiones}
+
+%----------------------------------------------------------------------------------------
+% Apéndices
+%----------------------------------------------------------------------------------------
+\appendix
+\input{Apendices/Apendices}
+
+%----------------------------------------------------------------------------------------
+% Bibliografía
+%----------------------------------------------------------------------------------------
+\renewcommand\bibname{Referencias}
+\bibliography{Referencias/Documentos/references}
+\bibliographystyle{IEEEtranN}
+
+\end{document}

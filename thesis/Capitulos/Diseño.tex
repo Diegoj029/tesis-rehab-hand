@@ -1,0 +1,150 @@
+﻿\chapter{Diseño del mecanismo}
+
+\section{Criterios generales de diseño}
+
+El diseño mecánico del prototipo parte de una condición principal: el dispositivo debe ayudar a abrir y cerrar la mano de forma progresiva, sin forzar las falanges más allá de lo que el usuario puede tolerar. Por esta razón, el mecanismo no se plantea como una prótesis ni como un sistema de asistencia para tomar objetos durante la vida diaria, sino como una herramienta de rehabilitación orientada a ejercicios repetitivos y controlados. Esta distinción es importante porque los dispositivos de rehabilitación deben priorizar la repetición, la seguridad y el acompañamiento del rango de movimiento, no únicamente el aumento de fuerza o la asistencia funcional inmediata \cite{maciejasz2014survey,ranganathan2021innovations}.
+
+El movimiento buscado es principalmente de flexión y extensión de los dedos. En una mano con rigidez, la extensión completa puede no ser posible desde el inicio de la terapia; por ello, el prototipo debe permitir recorridos parciales, ciclos de apertura y cierre, y una progresión gradual conforme disminuya la oposición medida por los sensores de presión. Esta característica diferencia al mecanismo de dispositivos orientados al aumento de fuerza de agarre, ya que aquí la prioridad es recuperar o estimular rango de movimiento de manera segura. En pacientes con afecciones de la mano, los ejercicios de movilidad y entrenamiento sensorimotor se consideran parte relevante de la intervención terapéutica, especialmente cuando existe dolor, rigidez o pérdida de función \cite{villafane2020efficacy,kloppenburg2019eular}.
+
+Desde el punto de vista mecatrónico, el diseño debe cumplir tres condiciones. La primera es que el mecanismo sea compacto y pueda montarse sobre la mano sin impedir por completo la observación del movimiento. La segunda es que el accionamiento sea lo suficientemente directo para facilitar el prototipado, la calibración y las pruebas. La tercera es que la estructura permita integrar sensores resistivos de presión en los dedos, de modo que la lectura de oposición pueda utilizarse como referencia para limitar la apertura. La literatura sobre exoesqueletos de mano resalta precisamente la importancia de combinar una arquitectura mecánica ligera con medición de interacción física entre usuario y dispositivo \cite{heo2016current,koo2019force}.
+
+Además de la revisión bibliográfica, el desarrollo del mecanismo se apoyó en conocimientos adquiridos durante un diplomado sobre prótesis externas y tecnología biónica impartido por P4H Bionics Academy \cite{p4hbionics2026diplomados}. Esta formación fue útil para estructurar criterios prácticos de diseño, como modularidad, adaptación al usuario, fabricación mediante piezas impresas y consideración de puntos de contacto entre el dispositivo y el cuerpo. Aunque el prototipo de esta tesis no es una prótesis, varios principios de diseño externo son aplicables porque el dispositivo también debe colocarse sobre una extremidad, transmitir fuerzas de manera controlada y evitar molestias durante su uso.
+
+En comparación con soluciones que colocan los actuadores lejos de la mano y transmiten movimiento mediante cables, el prototipo desarrollado adopta una configuración con actuadores ubicados en la parte superior de la palma. Esta decisión aumenta el volumen local del dispositivo, pero simplifica la transmisión mecánica y reduce problemas asociados con fricción, holguras y cambios de tensión en trayectorias flexibles. Para una primera etapa de desarrollo, esta simplicidad resulta valiosa porque permite relacionar de manera más directa el movimiento del actuador con el movimiento esperado de los dedos. Aunque la actuación remota puede ser atractiva para disminuir la masa sobre la mano, distintos trabajos muestran que la arquitectura final de un exoesqueleto depende de compromisos entre peso, alineación, transmisión de fuerza, comodidad y facilidad de fabricación \cite{cempini2018powered,zhang2014design}.
+
+\section{Movimiento circular y centros virtuales}
+
+Un desafío importante en el diseño de mecanismos para la mano es que las articulaciones biológicas no siempre pueden representarse con una bisagra simple colocada exactamente en el eje anatómico. La mano tiene articulaciones pequeñas, superficies de contacto complejas y movimiento acoplado entre falanges. Por ello, en exoesqueletos y dispositivos de rehabilitación se utilizan con frecuencia mecanismos que aproximan el movimiento de un dedo sin colocar necesariamente una articulación mecánica en el mismo punto que la articulación anatómica \cite{chiri2012mechatronic,cempini2018powered}.
+
+Una forma de resolver este problema es emplear mecanismos con centros virtuales de rotación. En estos mecanismos, un punto o un eslabón describe una trayectoria circular alrededor de un centro que no tiene una articulación física colocada directamente en él. Esto permite generar un movimiento similar al de una rotación, pero mediante guías, eslabones o restricciones geométricas colocadas en otras zonas del mecanismo.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.70\textwidth]{figura-013.png}
+\caption{Representación de una junta prismática circular utilizada para generar movimiento alrededor de un centro virtual.}
+\vspace{-0.8em}
+\end{figure}
+
+La figura anterior muestra el principio de una junta prismática circular. En este caso, un elemento se desplaza sobre una trayectoria curva y, como consecuencia, su movimiento puede interpretarse como una rotación alrededor de un punto central. La ventaja de este tipo de solución es que evita colocar una unión mecánica justo en el centro de rotación, lo cual puede ser útil cuando esa posición coincide con una zona anatómica difícil de intervenir o con un espacio que debe permanecer libre.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.64\textwidth]{figura-014.png}
+\caption{Ejemplo de mecanismo plano donde un punto describe una trayectoria circular alrededor de un centro virtual.}
+\vspace{-0.8em}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.64\textwidth]{figura-015.png}
+\caption{Ejemplos adicionales de mecanismos planos con centros virtuales de rotación sin articulación física en el centro.}
+\vspace{-0.8em}
+\end{figure}
+
+En los mecanismos planos con centro virtual, un punto del eslabón puede desplazarse alrededor de un punto fijo sin que exista una barra o un eje físico que los una directamente. En la figura correspondiente, el punto identificado como E describe un movimiento alrededor del punto O. Esta relación geométrica permite obtener una trayectoria circular sin imponer una articulación rotacional real en O.
+
+Este concepto es relevante para la tesis porque el mecanismo de los dedos debe acompañar el movimiento de las falanges sin bloquearlas ni obligarlas a seguir una trayectoria completamente rígida. El centro virtual permite aproximar el movimiento natural de flexión y extensión, manteniendo la estructura mecánica en una posición más conveniente para montaje, fabricación y ajuste. En otras palabras, el dispositivo busca guiar el movimiento de la mano, no sustituir la complejidad biomecánica completa de cada articulación. Este criterio coincide con diseños de exoesqueletos de dedo que emplean mecanismos acoplados o módulos específicos para aproximar la cinemática de la mano sin reproducir todos sus grados de libertad anatómicos \cite{chiri2012mechatronic,sandoval2016design}.
+
+\section{Definición de movimientos actuados en los dedos}
+
+Cada dedo posee varias articulaciones y, por lo tanto, varios movimientos posibles. En los dedos largos se encuentran principalmente la articulación metacarpofalángica, la articulación interfalángica proximal y la articulación interfalángica distal. Aunque la articulación metacarpofalángica puede realizar más de un grado de libertad, para este prototipo se considera solamente el movimiento necesario para abrir y cerrar la mano en el plano principal de flexión y extensión.
+
+El prototipo utiliza actuadores lineales comerciales y, por restricciones de tamaño, peso y complejidad, se plantea un actuador por dedo. Esta decisión obliga a definir qué parte del dedo se acciona directamente y qué parte se mueve de manera pasiva. En lugar de colocar un actuador independiente en cada falange, se opta por actuar principalmente la falange proximal y permitir que las falanges media y distal acompañen el movimiento mediante la geometría del mecanismo.
+
+Esta estrategia reduce el número de actuadores, el cableado, la masa total y la dificultad de control. También facilita que el dispositivo pueda construirse y probarse como prototipo funcional. La literatura sobre dispositivos de rehabilitación de mano muestra que existe un equilibrio constante entre capacidad de movimiento, ligereza, comodidad y complejidad de actuación \cite{maciejasz2014survey,heo2016current}. Para una primera versión, resulta más conveniente lograr un movimiento coordinado y seguro que intentar reproducir todos los grados de libertad anatómicos.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.74\textwidth]{figura-016.png}
+\caption{Definición conceptual de los movimientos actuados y pasivos considerados para el mecanismo de los dedos.}
+\vspace{-0.8em}
+\end{figure}
+
+En el esquema propuesto, el motor genera el movimiento de la falange proximal. A partir de este movimiento se induce la apertura o cierre de las falanges restantes. El resultado esperado no es una reproducción exacta del movimiento fisiológico de cada articulación, sino una trayectoria funcional que permita realizar ciclos repetitivos de rehabilitación. Este enfoque es consistente con el objetivo del dispositivo: favorecer la apertura progresiva de una mano rígida mediante una intervención mecánica controlada. La reducción del número de actuadores también disminuye el peso y la complejidad de control, dos aspectos señalados de forma recurrente en revisiones de dispositivos robóticos para rehabilitación de miembro superior y mano \cite{loureiro2011advances,heo2016current}.
+
+\section{Integración con sensores de presión}
+
+El mecanismo no trabaja de forma aislada. Su diseño debe permitir la colocación de sensores resistivos de presión en los dedos, ya que estos sensores proporcionan la información necesaria para detectar oposición al movimiento. La lectura de presión no se utiliza para conocer la posición angular de las falanges, sino para identificar si el usuario está resistiendo la apertura o si el dedo está siendo forzado.
+
+Esta integración influye en la geometría del mecanismo. Los sensores deben ubicarse en zonas donde puedan registrar la interacción entre el dedo y el dispositivo sin impedir el movimiento. Además, deben quedar suficientemente protegidos para evitar lecturas falsas por golpes, dobleces o desplazamientos del montaje. Por lo tanto, el diseño mecánico debe considerar tanto la trayectoria de las falanges como el contacto entre los dedos y los puntos de medición.
+
+Cuando la presión medida aumenta por encima de un umbral, el sistema debe interpretar que existe oposición. En ese caso, la acción mecánica no debe continuar aumentando la apertura. Esta relación entre mecanismo y sensores es central para la seguridad del prototipo, ya que evita tratar la mano como una estructura pasiva. La retroalimentación de fuerza o presión es una herramienta común en sistemas de rehabilitación robótica precisamente porque permite limitar la interacción mecánica con el usuario \cite{cappello2021haptic,koo2019force}.
+
+\section{Ubicación de los actuadores}
+
+Los actuadores se colocan en la parte superior de la palma, sobre la región dorsal de la mano. Esta ubicación permite mantener una transmisión mecánica relativamente directa hacia los dedos y facilita el acceso a los actuadores durante pruebas, ajustes y mantenimiento. También evita depender de trayectorias largas de transmisión flexible, lo cual es útil en un prototipo donde se busca observar claramente la relación entre actuación, movimiento y lectura de presión.
+
+La principal desventaja de esta configuración es el aumento de volumen sobre la mano. Sin embargo, como el dispositivo no está pensado para uso continuo durante actividades cotidianas, sino para sesiones de rehabilitación, este compromiso es aceptable. En esta etapa se privilegia la claridad mecánica, la facilidad de manufactura y la posibilidad de modificar el prototipo con rapidez.
+
+La colocación dorsal también ayuda a dejar la palma relativamente libre. Esto es importante porque el objetivo del dispositivo es abrir una mano que tiende a permanecer cerrada. Mantener despejada la zona palmar permite observar mejor la apertura, colocar apoyos o sensores cuando sea necesario y evitar que el mecanismo interfiera con la región donde normalmente se concentra el cierre de los dedos.
+
+\section{Modelado CAD e iteración del mecanismo}
+
+El diseño conceptual del mecanismo se llevó a un modelo CAD en Autodesk Fusion 360, con el propósito de revisar la geometría, la ubicación de componentes, el ensamble general y la fabricación de las piezas del prototipo \cite{autodesk2026fusion}. Esta etapa permite pasar de una idea funcional a una representación tridimensional donde es posible observar interferencias, distancias entre piezas, espacios disponibles para actuadores y zonas destinadas a sensores. Además, el CAD no se utilizó únicamente como herramienta de validación mecánica, sino también como medio para generar los archivos de los componentes que posteriormente serían fabricados mediante impresión 3D. En un dispositivo que se monta directamente sobre la mano, esta revisión es especialmente importante porque pequeños cambios de posición pueden afectar la comodidad, el rango de movimiento y la lectura de presión.
+
+El modelado CAD se organizó a partir de módulos. Cada dedo se consideró como una unidad mecánica compuesta por una base de sujeción, un elemento de transmisión y una zona de contacto con el sensor. Esta modularidad permite ajustar dimensiones por dedo y facilita que el prototipo pueda modificarse sin rediseñar toda la estructura. Además, permite conservar la lógica de un actuador por dedo y una medición de presión independiente, lo cual mantiene coherencia con el planteamiento mecatrónico desarrollado en los capítulos anteriores. La aproximación modular también retoma criterios de diseño de dispositivos externos revisados durante el diplomado de P4H Bionics, particularmente la necesidad de separar la función mecánica, la sujeción y el ajuste al usuario \cite{p4hbionics2026diplomados}.
+
+\begin{figure}[!htbp]
+\centering
+\IfFileExists{Imagenes/cad-componente-falange.png}{
+    \includegraphics[width=0.78\textwidth]{cad-componente-falange.png}
+}{
+    \fbox{\parbox[c][0.34\textheight][c]{0.78\textwidth}{\centering Placeholder: diseño de un componente de falange en CAD.\\Archivo sugerido: \texttt{cad-componente-falange.png}}}
+}
+\caption{Diseño CAD de un componente de falange considerado para fabricación mediante impresión 3D.}
+\vspace{-0.8em}
+\end{figure}
+
+El diseño de componentes individuales, como las piezas asociadas a cada falange, permitió definir geometrías imprimibles y revisar detalles de montaje antes de fabricar. En el cuerpo principal de la tesis se presenta un ejemplo representativo del componente; si se requiere documentar cada pieza imprimible de manera individual, las vistas completas pueden integrarse en los apéndices para no interrumpir la continuidad del capítulo.
+
+En el modelo tridimensional se revisó la ubicación de los actuadores sobre la parte superior de la palma. El objetivo fue que quedaran accesibles y que su movimiento pudiera transmitirse hacia los dedos sin trayectorias largas ni elementos flexibles complejos. También se consideraron espacios para fijación, montaje y paso de conexiones eléctricas. Esta decisión responde al alcance del prototipo: priorizar una arquitectura clara, fabricable y fácil de ajustar durante pruebas.
+
+\begin{figure}[!htbp]
+\centering
+\IfFileExists{Imagenes/cad-mecanismo-completo.png}{
+    \includegraphics[width=0.82\textwidth]{cad-mecanismo-completo.png}
+}{
+    \fbox{\parbox[c][0.34\textheight][c]{0.82\textwidth}{\centering Placeholder: diseño completo del mecanismo en CAD.\\Archivo sugerido: \texttt{cad-mecanismo-completo.png}}}
+}
+\caption{Modelo CAD del mecanismo completo, utilizado para revisar ensamble, ubicación de actuadores y geometría general antes de la fabricación.}
+\vspace{-0.8em}
+\end{figure}
+
+El primer planteamiento de actuación consideró un motor acoplado a un tornillo sin fin para transformar el movimiento rotacional en desplazamiento lineal. Esta solución era atractiva porque permitía obtener una transmisión compacta y una reducción mecánica considerable; además, el tornillo sin fin ofrecía una forma intuitiva de convertir el giro del motor en avance controlado. Para esta etapa se revisaron relaciones geométricas y criterios básicos de engranajes y roscas sinfín como apoyo al dimensionamiento preliminar \cite{recursos_engranajes_sinfin}.
+
+\begin{figure}[!htbp]
+\centering
+\IfFileExists{Imagenes/prototipo-mano-tornillo-sinfin.png}{
+    \includegraphics[width=0.78\textwidth]{prototipo-mano-tornillo-sinfin.png}
+}{
+    \fbox{\parbox[c][0.34\textheight][c]{0.78\textwidth}{\centering Placeholder: tamaño de la mano con motores y tornillo sin fin.\\Archivo sugerido: \texttt{prototipo-mano-tornillo-sinfin.png}}}
+}
+\caption{Propuesta inicial del mecanismo con motores y transmisión por tornillo sin fin, considerada antes de cambiar a actuadores lineales comerciales.}
+\vspace{-0.8em}
+\end{figure}
+
+Sin embargo, al avanzar en el diseño se identificaron limitaciones importantes. La transmisión con tornillo sin fin aumentaba la fricción del sistema y hacía que el movimiento fuera menos suave. Además, durante las pruebas conceptuales se observó que la vibración generada por el conjunto podía transmitirse al resto del dispositivo, lo cual era problemático para un mecanismo que debe colocarse sobre la mano y trabajar en contacto directo con los dedos. En un dispositivo de rehabilitación, este tipo de vibración no solo afecta la comodidad del usuario, sino que también puede alterar la lectura de los sensores de presión y dificultar el control del movimiento.
+
+Por estas razones, el diseño evolucionó hacia el uso de actuadores lineales comerciales. Esta decisión redujo la cantidad de elementos de transmisión diseñados desde cero, simplificó el ensamble y permitió obtener un movimiento lineal más directo para el prototipo. Aunque el uso de actuadores comerciales limita parcialmente la personalización geométrica, ofrece ventajas importantes para esta etapa: menor fricción interna del mecanismo diseñado, menor vibración estructural, facilidad de montaje y mayor confiabilidad durante las pruebas.
+
+\begin{figure}[!htbp]
+\centering
+\IfFileExists{Imagenes/prototipo-mano-actuadores-lineales.png}{
+    \includegraphics[width=0.78\textwidth]{prototipo-mano-actuadores-lineales.png}
+}{
+    \fbox{\parbox[c][0.34\textheight][c]{0.78\textwidth}{\centering Placeholder: tamaño de la mano con actuadores lineales comerciales.\\Archivo sugerido: \texttt{prototipo-mano-actuadores-lineales.png}}}
+}
+\caption{Configuración posterior del mecanismo con actuadores lineales comerciales, adoptada para reducir fricción, vibración y complejidad de ensamble.}
+\vspace{-0.8em}
+\end{figure}
+
+El CAD también permitió estudiar el movimiento relativo entre las piezas. Aunque el prototipo no mide posición angular en funcionamiento, durante el diseño sí es necesario verificar que la trayectoria mecánica no produzca choques entre componentes ni obligue a las falanges a seguir una apertura excesiva. Por ello, el modelo se empleó como herramienta de validación geométrica, más que como simulación biomecánica completa. En esta etapa, la finalidad fue comprobar que el mecanismo pudiera abrir y cerrar de manera aproximada, dejando margen para ajustes físicos durante la implementación. La justificación del diseño general se apoya en trabajos previos sobre exoesqueletos de mano y mecanismos de rehabilitación, donde la selección de arquitectura suele depender de compromisos entre transmisión de fuerza, ligereza, comodidad y facilidad de fabricación \cite{sandoval2016design,zhang2014design}.
+
+\section{Implicaciones del diseño propuesto}
+
+El diseño resultante combina centros virtuales, actuación parcial de las falanges y sensores de presión como referencia de seguridad. Esta combinación permite construir un dispositivo de rehabilitación que no intenta imitar toda la biomecánica de la mano, pero sí busca reproducir el movimiento funcional necesario para abrir y cerrar los dedos de manera progresiva.
+
+El enfoque tiene limitaciones. Al usar un actuador por dedo y no medir posición angular, el sistema no puede conocer con precisión la postura completa de la mano. Tampoco puede ajustar automáticamente la trayectoria de cada articulación como lo haría un sistema más complejo. Sin embargo, estas limitaciones son coherentes con el alcance de la tesis, ya que el objetivo principal es desarrollar un prototipo mecánico y mecatrónico capaz de asistir ejercicios de apertura sin aplicar fuerza excesiva.
+
+En capítulos posteriores, este diseño mecánico se complementa con la selección de componentes, el sistema de transmisión y la implementación electrónica del prototipo. De esta forma, el capítulo establece la base geométrica y funcional sobre la cual se construye el dispositivo rehabilitador.
+

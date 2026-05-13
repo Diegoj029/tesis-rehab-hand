@@ -1,0 +1,35 @@
+Referencias preliminares extraídas del DOCX original.
+Conviene convertirlas a BibTeX en references.bib para la entrega final.
+
+\chapter*{Referencias preliminares}
+\addcontentsline{toc}{chapter}{Referencias preliminares}
+
+[1] M. Cempini, M. Cortese, y N. Vitiello, “A powered finger–thumb wearable hand exoskeleton with self-alignment feature for grasping assistance in neurorehabilitation,” \textit{IEEE/ASME Transactions on Mechatronics}, vol. 23, no. 2, pp. 248–259, 2018.
+
+[2] R. C. V. Loureiro, W. S. Harwin, K. Nagai, y M. Johnson, “Advances in upper limb stroke rehabilitation: A technology push,” \textit{Medical \& Biological Engineering \& Computing}, vol. 49, no. 10, pp. 1103-1118, 2011.
+
+[3] G. Rosati, D. Zanotto, y C. Ravasio, “CyberGrasp: A wearable hand exoskeleton for the rehabilitation of motor function,” \textit{Journal of Rehabilitation Research and Development}, vol. 49, no. 7, pp. 1015-1020, 2012.
+
+[4] P. Maciejasz, J. Eschweiler, K. Gerlach-Hahn, A. Jansen-Troy, y S. Leonhardt, “A survey on robotic devices for upper limb rehabilitation,” \textit{Journal of NeuroEngineering and Rehabilitation}, vol. 11, no. 1, p. 3, 2014.
+
+[5] D. K. Koo y H. P. Lee, “Design of a hand exoskeleton with a force-sensing mechanism for rehabilitation,” \textit{Journal of Mechanical Science and Technology}, vol. 33, no. 1, pp. 171–180, 2019.
+
+[6] L. Cappello, H. K. Meyer, J. C. Galloway, y M. B. O’Malley, “Haptic feedback and force sensing in robotic-assisted therapy: Technologies, trends, and challenges,” \textit{Annual Review of Control, Robotics, and Autonomous Systems}, vol. 4, pp. 41–64, 2021.
+
+[7] P. Heo, G. M. Gu, y H. R. Kim, “Current hand exoskeleton technologies for rehabilitation,” \textit{International Journal of Precision Engineering and Manufacturing}, vol. 17, no. 8, pp. 1675–1681, 2016.
+
+[8] S. J. Ren, M. C. Gong, y X. H. Gu, “Wearable rehabilitation devices: Importance of sensors in mechatronic design,” \textit{Sensors}, vol. 19, no. 15, pp. 1–17, 2019.
+
+[9] Y. C. Kim, S. M. Lee, y Y. S. Song, “Adaptive control of hand exoskeletons for personalized rehabilitation,” \textit{IEEE Transactions on Neural Systems and Rehabilitation Engineering}, vol. 29, pp. 1421–1432, 2021.
+
+[10] P. Ranganathan, T. J. Tighe, y R. M. Deodhar, “Innovations in hand therapy for osteoarthritis: Advances in technology-driven rehabilitation,” \textit{Journal of Hand Therapy}, vol. 34, no. 4, pp. 548–556, 2021.
+
+[11] J. A. Papi, S. Shah, y A. McGregor, “Smart wearable devices in arthritis rehabilitation: Recent advances and future directions,” \textit{BioMed Research International}, vol. 2020, Art. no. 6921327, 2020.
+
+[12] J. H. Villafañe, G. Balsorano, y M. Valdes, “Efficacy of sensorimotor training in patients with hand osteoarthritis,” \textit{Physiotherapy Theory and Practice}, vol. 36, no. 4, pp. 435–442, 2020.
+
+[13] J. Seong y H. Kim, “Adaptive hand rehabilitation systems for arthritis patients: A focus on control strategies,” \textit{IEEE Transactions on Neural Systems and Rehabilitation Engineering}, vol. 29, pp. 1210–1220, 2021
+
+[14]    https://formacionmecanizado.com/formulas-engranajes/\#Formulas\_para\_el\_calculo\_de\_roscas\_sinfin\_y\_corona
+
+https://www.kraversoft.com/GEAR-for-NX
