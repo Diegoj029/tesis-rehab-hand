@@ -339,6 +339,13 @@ Las pruebas documentadas en la tesis fueron **preliminares y cualitativas**, rea
 3. **Pruebas electrónicas.** Se detectaron problemas con algunos pines del Arduino Mega que se resolvieron reasignando salidas; se verificó la dirección de cada actuador antes de colocarlo sobre la mano.
 4. **Prueba por ciclos con medición periódica** (dedo índice). Validación cualitativa de la rutina adaptativa implementada en `pruebaGuardadoMovimiento`.
 
+### Videos de demostración
+
+| Prueba sin sensores FSR | Prueba con sensores FSR |
+|:---:|:---:|
+| [![Prueba sin sensores FSR](https://img.youtube.com/vi/ez9ZWNlQk38/hqdefault.jpg)](https://youtu.be/ez9ZWNlQk38) | [![Prueba con sensores FSR](https://img.youtube.com/vi/3dVblkjnkpI/hqdefault.jpg)](https://youtube.com/shorts/3dVblkjnkpI) |
+| [Ver en YouTube](https://youtu.be/ez9ZWNlQk38) | [Ver en YouTube](https://youtube.com/shorts/3dVblkjnkpI) |
+
 > **Importante:** no se realizaron pruebas con pacientes ni evaluaciones clínicas. Estos resultados son de **factibilidad técnica**, no de eficacia terapéutica.
 
 ---
@@ -362,36 +369,6 @@ Las pruebas documentadas en la tesis fueron **preliminares y cualitativas**, rea
 - **Pruebas con pacientes reales** con rigidez de mano, con autorización, supervisión clínica y protocolo formal.
 - Personalización de las piezas impresas por talla / antropometría.
 - Refinamiento ergonómico de las zonas de contacto y de las sujeciones.
-
----
-
-## Compilar la tesis (LaTeX)
-
-Las fuentes completas de la tesis están en [`thesis/`](thesis/). El documento usa **XeLaTeX** (por `fontspec` y `unicode-math`).
-
-Requisitos:
-
-- TeX Live 2024+ o MiKTeX recientes.
-- Fuentes **TeX Gyre Termes**, **TeX Gyre Heros**, **TeX Gyre Pagella Math** y **JetBrains Mono** instaladas en el sistema.
-
-Compilación (con `latexmk`):
-
-```bash
-cd thesis
-latexmk -xelatex -interaction=nonstopmode Main.tex
-```
-
-O, manualmente:
-
-```bash
-cd thesis
-xelatex Main.tex
-bibtex  Main
-xelatex Main.tex
-xelatex Main.tex
-```
-
-El PDF compilado también se incluye en [`docs/tesis.pdf`](docs/tesis.pdf) para consulta directa.
 
 ---
 
@@ -423,7 +400,6 @@ Consulta el archivo [`LICENSE`](LICENSE) para el texto completo y las advertenci
 ## Agradecimientos
 
 - **Dr. José Guadalupe Romero Velázquez**, asesor de la tesis, por su guía constante.
-- **P4H Bionics Academy**, por el diplomado en prótesis externas y tecnología biónica que aportó criterios prácticos al diseño.
 - Familiares y amigos cercanos al proyecto, citados en los agradecimientos de la tesis.
 
 > *Esta tesis está dedicada a la abuelita Rosario.*
