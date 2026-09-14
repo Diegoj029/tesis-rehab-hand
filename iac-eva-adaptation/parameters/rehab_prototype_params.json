@@ -1,0 +1,303 @@
+{
+  "$schema_note": "Every entry below is a numeric/parametric fact that could be traced to a specific file in the tesis-rehab-hand repository (branch main, commit d8b0fc2). No value here was invented, estimated, or derived by calculation unless explicitly noted in 'notes'. Fields: value, unit, source_path, notes.",
+  "actuators": {
+    "actuator_count": {
+      "value": 5,
+      "unit": "count",
+      "source_path": "README.md#lista-de-materiales-bom; firmware/tesisNuria/tesisNuria.ino (NUM_MOTORES)",
+      "notes": "One linear actuator per finger."
+    },
+    "actuator_voltage": {
+      "value": 12,
+      "unit": "V DC",
+      "source_path": "README.md#lista-de-materiales-bom; firmware/tesisNuria/tesisNuria.ino (header comment)",
+      "notes": "Documented as nameplate/family spec (\"Actuonix L12/L16 ... o equivalentes\"), not from a verified datasheet for one exact SKU."
+    },
+    "actuator_force": {
+      "value": 20,
+      "unit": "N",
+      "source_path": "README.md#lista-de-materiales-bom; firmware/tesisNuria/tesisNuria.ino (header comment)",
+      "notes": "Rated actuator force as stated in the family spec, NOT a measured delivered force at the fingertip after the mechanism linkage. See ASSUMPTIONS_GAPS.md item 2."
+    },
+    "actuator_stroke": {
+      "value": 30,
+      "unit": "mm",
+      "source_path": "README.md#lista-de-materiales-bom; docs/tesis.pdf (Cap. 5.6, 'En el prototipo se utilizó una carrera de 30 mm')",
+      "notes": "Full linear travel of the actuator. No documented stroke-to-finger-angle transmission ratio exists (see ASSUMPTIONS_GAPS.md item 8)."
+    },
+    "actuator_mass": {
+      "value": "UNKNOWN",
+      "unit": "g",
+      "source_path": "N/A",
+      "notes": "Not documented anywhere in the repository. See ASSUMPTIONS_GAPS.md item 1."
+    },
+    "actuator_current_draw": {
+      "value": "UNKNOWN",
+      "unit": "A",
+      "source_path": "N/A",
+      "notes": "Only a system-level supply sizing recommendation exists (see power_supply_current_recommended below), not a measured or datasheet per-actuator current."
+    },
+    "power_supply_voltage": {
+      "value": 12,
+      "unit": "V DC",
+      "source_path": "README.md#lista-de-materiales-bom",
+      "notes": "External supply voltage for the 5-actuator power stage; must not be sourced from the Arduino."
+    },
+    "power_supply_current_recommended": {
+      "value": 3,
+      "unit": "A (minimum recommended)",
+      "source_path": "README.md#lista-de-materiales-bom ('≥3 A recomendado')",
+      "notes": "This is a sizing RECOMMENDATION for the external 12V supply to run all 5 actuators simultaneously, not a measured consumption value."
+    }
+  },
+  "sensors": {
+    "fsr_count": {
+      "value": 5,
+      "unit": "count",
+      "source_path": "README.md#lista-de-materiales-bom; firmware/tesisNuria/tesisNuria.ino (PIN_FSR array)",
+      "notes": "One FSR402 per finger."
+    },
+    "fsr_model": {
+      "value": "FSR402",
+      "unit": "part number",
+      "source_path": "README.md#lista-de-materiales-bom (Interlink Electronics); firmware/pruebaSensorFSR/pruebaSensorFSR.ino header",
+      "notes": "Model name only; no datasheet included in repo."
+    },
+    "fsr_divider_resistor": {
+      "value": 670,
+      "unit": "ohm",
+      "source_path": "README.md#lista-de-materiales-bom; hardware/README.md; firmware/tesisNuria/tesisNuria.ino wiring described in README; docs/tesis.pdf (Cap. 5.5, 6.6)",
+      "notes": "Fixed resistor value chosen empirically during the project to reduce FSR over-sensitivity; not derived from a formal sensitivity analysis."
+    },
+    "fsr_adc_resolution": {
+      "value": 1023,
+      "unit": "counts (10-bit ADC max value, 0-1023)",
+      "source_path": "firmware/pruebaSensorFSR/pruebaSensorFSR.ino ('voltaje = lecturaPromedio * (5.0/1023.0)')",
+      "notes": "Standard Arduino 10-bit ADC full-scale count, used for voltage estimation in the characterization sketch."
+    },
+    "fsr_adc_reference_voltage": {
+      "value": 5,
+      "unit": "V",
+      "source_path": "firmware/pruebaSensorFSR/pruebaSensorFSR.ino",
+      "notes": "Arduino analog reference voltage used in the voltage-divider circuit."
+    },
+    "fsr_filter_sample_count_main_firmware": {
+      "value": 10,
+      "unit": "samples",
+      "source_path": "firmware/tesisNuria/tesisNuria.ino (NUM_MUESTRAS)",
+      "notes": "Rolling average window used by leerFSRPromediado() in the main firmware."
+    },
+    "fsr_filter_sample_count_char_sketch": {
+      "value": 20,
+      "unit": "samples",
+      "source_path": "firmware/pruebaSensorFSR/pruebaSensorFSR.ino (numMuestras)",
+      "notes": "Rolling average window used only in the standalone FSR characterization sketch (different from the main firmware's 10-sample window)."
+    },
+    "fsr_threshold_sin_presion": {
+      "value": 150,
+      "unit": "raw ADC counts (0-1023)",
+      "source_path": "firmware/tesisNuria/tesisNuria.ino (FSR_SIN_PRESION array, all 5 fingers)",
+      "notes": "No-pressure baseline threshold, identical across all 5 fingers as configured. Explicitly stated as prototype- and mounting-specific; must be recalibrated per assembly (README.md 'Calibrar los sensores')."
+    },
+    "fsr_threshold_contacto": {
+      "value": 230,
+      "unit": "raw ADC counts (0-1023)",
+      "source_path": "firmware/tesisNuria/tesisNuria.ino (FSR_CONTACTO array, all 5 fingers)",
+      "notes": "Contact-detected threshold, used as the lower bound of the proportional PWM ramp-down (calcularPWMRetraccion())."
+    },
+    "fsr_threshold_presion_maxima": {
+      "value": 450,
+      "unit": "raw ADC counts (0-1023)",
+      "source_path": "firmware/tesisNuria/tesisNuria.ino (FSR_PRESION_MAXIMA array, all 5 fingers)",
+      "notes": "Maximum-pressure threshold; triggers the LIBERANDO_PRESION (pressure release) state."
+    },
+    "fsr_threshold_liberado_de_maxima": {
+      "value": 410,
+      "unit": "raw ADC counts (0-1023)",
+      "source_path": "firmware/tesisNuria/tesisNuria.ino (FSR_LIBERADO_DE_MAXIMA array, all 5 fingers)",
+      "notes": "Hysteresis floor below FSR_PRESION_MAXIMA; defines the DETENIDO_CERCA_DEL_MAXIMO (stop) band of 410-449."
+    },
+    "fsr_umbral_fuerza_adaptive_test": {
+      "value": 190,
+      "unit": "raw ADC counts (0-1023)",
+      "source_path": "firmware/pruebaGuardadoMovimiento/pruebaGuardadoMovimiento.ino (FSR_UMBRAL_FUERZA); docs/tesis.pdf (Cap. 6.7, 'el umbral de lectura se estableció en 190 unidades del convertidor analógico-digital del Arduino')",
+      "notes": "Used only in the separate index-finger adaptive-cycle-timing test, not the main firmware. Explicitly stated as an experimental (non-clinical) threshold."
+    },
+    "fsr_margen_liberacion_adaptive_test": {
+      "value": 40,
+      "unit": "raw ADC counts",
+      "source_path": "firmware/pruebaGuardadoMovimiento/pruebaGuardadoMovimiento.ino (FSR_MARGEN_LIBERACION)",
+      "notes": "Margin below FSR_UMBRAL_FUERZA (190) used to define the release-until threshold (190-40=150) in the adaptive-cycle test."
+    }
+  },
+  "control_timing": {
+    "tiempo_extension_inicial": {
+      "value": 6000,
+      "unit": "ms",
+      "source_path": "firmware/tesisNuria/tesisNuria.ino (TIEMPO_EXTENSION_INICIAL)",
+      "notes": "Duration all 5 actuators extend on boot to reach a known starting position, before independent per-finger control begins."
+    },
+    "tiempo_cierre_completo": {
+      "value": 8000,
+      "unit": "ms",
+      "source_path": "firmware/tesisNuria/tesisNuria.ino (TIEMPO_CIERRE_COMPLETO); firmware/README.md",
+      "notes": "Fixed timeout assumed to correspond to a full closing stroke, in the absence of an end-of-travel sensor."
+    },
+    "tiempo_apertura_completa": {
+      "value": 8000,
+      "unit": "ms",
+      "source_path": "firmware/tesisNuria/tesisNuria.ino (TIEMPO_APERTURA_COMPLETA); firmware/README.md",
+      "notes": "Fixed timeout assumed to correspond to a full opening stroke, in the absence of an end-of-travel sensor."
+    },
+    "intervalo_serial_main_firmware": {
+      "value": 500,
+      "unit": "ms",
+      "source_path": "firmware/tesisNuria/tesisNuria.ino (INTERVALO_SERIAL)",
+      "notes": "Period between serial telemetry prints of all 5 fingers' status."
+    },
+    "serial_baud_rate": {
+      "value": 115200,
+      "unit": "baud",
+      "source_path": "firmware/tesisNuria/tesisNuria.ino; firmware/pruebaGuardadoMovimiento/pruebaGuardadoMovimiento.ino; firmware/pruebaSensorFSR/pruebaSensorFSR.ino; README.md",
+      "notes": "Consistent across all three firmware sketches."
+    },
+    "tiempo_apertura_referencia_adaptive_test": {
+      "value": 4000,
+      "unit": "ms",
+      "source_path": "firmware/pruebaGuardadoMovimiento/pruebaGuardadoMovimiento.ino (TIEMPO_APERTURA_REFERENCIA)",
+      "notes": "In-code comment states this was reduced from an earlier value of 8000 ms during development."
+    },
+    "tiempo_medicion_maximo_adaptive_test": {
+      "value": 4000,
+      "unit": "ms",
+      "source_path": "firmware/pruebaGuardadoMovimiento/pruebaGuardadoMovimiento.ino (TIEMPO_MEDICION_MAXIMO)",
+      "notes": "Cap on the time-to-threshold measurement in the adaptive-cycle test; also reduced from an earlier 8000 ms value per in-code comment."
+    },
+    "tiempo_minimo_util_adaptive_test": {
+      "value": 300,
+      "unit": "ms",
+      "source_path": "firmware/pruebaGuardadoMovimiento/pruebaGuardadoMovimiento.ino (TIEMPO_MINIMO_UTIL)",
+      "notes": "Floor value to avoid registering a near-zero measured range due to sensor noise."
+    },
+    "tiempo_espera_fijo_adaptive_test": {
+      "value": 500,
+      "unit": "ms",
+      "source_path": "firmware/pruebaGuardadoMovimiento/pruebaGuardadoMovimiento.ino (TIEMPO_ESPERA_FIJO)",
+      "notes": "Fixed pause inserted between movement phases in the adaptive-cycle test."
+    },
+    "ciclos_entre_medicion_adaptive_test": {
+      "value": 5,
+      "unit": "cycles",
+      "source_path": "firmware/pruebaGuardadoMovimiento/pruebaGuardadoMovimiento.ino (CICLOS_ENTRE_MEDICION); docs/tesis.pdf (Cap. 6.7)",
+      "notes": "Number of open/close repetitions run using a fixed measured time before the routine re-measures."
+    }
+  },
+  "pwm_levels": {
+    "pwm_extension_inicial": {
+      "value": 220,
+      "unit": "PWM duty (0-255, 8-bit)",
+      "source_path": "firmware/tesisNuria/tesisNuria.ino (PWM_EXTENSION_INICIAL)",
+      "notes": "Applied during the initial boot-time extension of all actuators."
+    },
+    "pwm_retraccion_max": {
+      "value": 170,
+      "unit": "PWM duty (0-255, 8-bit)",
+      "source_path": "firmware/tesisNuria/tesisNuria.ino (PWM_RETRACCION_MAX); firmware/README.md",
+      "notes": "Maximum PWM during closing; ramped down proportionally toward 0 as FSR reading approaches FSR_PRESION_MAXIMA."
+    },
+    "pwm_apertura_max": {
+      "value": 200,
+      "unit": "PWM duty (0-255, 8-bit)",
+      "source_path": "firmware/tesisNuria/tesisNuria.ino (PWM_APERTURA_MAX); firmware/README.md",
+      "notes": "Fixed PWM applied during the opening phase (not modulated by FSR reading)."
+    },
+    "pwm_liberacion": {
+      "value": 200,
+      "unit": "PWM duty (0-255, 8-bit)",
+      "source_path": "firmware/tesisNuria/tesisNuria.ino (PWM_LIBERACION)",
+      "notes": "PWM applied when the LIBERANDO_PRESION (pressure release) state is triggered."
+    },
+    "pwm_min_util": {
+      "value": 70,
+      "unit": "PWM duty (0-255, 8-bit)",
+      "source_path": "firmware/tesisNuria/tesisNuria.ino (PWM_MIN_UTIL); firmware/README.md",
+      "notes": "Below this PWM value, the actuator may vibrate or fail to move; the closing-phase ramp forces PWM to 0 if the computed value falls below this floor."
+    },
+    "pwm_cierre_adaptive_test": {
+      "value": 170,
+      "unit": "PWM duty (0-255, 8-bit)",
+      "source_path": "firmware/pruebaGuardadoMovimiento/pruebaGuardadoMovimiento.ino (PWM_CIERRE)",
+      "notes": "Fixed closing PWM used in the adaptive-cycle test (same numeric value as PWM_RETRACCION_MAX in the main firmware, but not proportionally modulated in this sketch)."
+    },
+    "pwm_apertura_adaptive_test": {
+      "value": 200,
+      "unit": "PWM duty (0-255, 8-bit)",
+      "source_path": "firmware/pruebaGuardadoMovimiento/pruebaGuardadoMovimiento.ino (PWM_APERTURA)",
+      "notes": "Fixed opening PWM used in the adaptive-cycle test."
+    }
+  },
+  "electronics": {
+    "microcontroller": {
+      "value": "Arduino Mega 2560",
+      "unit": "board",
+      "source_path": "README.md#lista-de-materiales-bom; hardware/README.md; firmware/README.md",
+      "notes": "Used for both the main firmware and both test sketches (pruebaSensorFSR is stated to be compatible with any Arduino board, not just the Mega)."
+    },
+    "h_bridge_model": {
+      "value": "L298N",
+      "unit": "module",
+      "source_path": "README.md#lista-de-materiales-bom; hardware/README.md",
+      "notes": "Quantity is inconsistently documented: root README.md BOM table lists 3 units ('uno por actuador' annotation, despite 5 actuators), while hardware/README.md 'Resumen eléctrico' states 5. See ASSUMPTIONS_GAPS.md item 9. Not resolved by this analysis."
+    },
+    "h_bridge_count_root_readme": {
+      "value": 3,
+      "unit": "count",
+      "source_path": "README.md#lista-de-materiales-bom",
+      "notes": "As literally stated in the root README BOM table; internally inconsistent with the same document's 5-finger pin-mapping table and with hardware/README.md. Flagged, not resolved."
+    },
+    "h_bridge_count_hardware_readme": {
+      "value": 5,
+      "unit": "count",
+      "source_path": "hardware/README.md#circuit-resumen-eléctrico",
+      "notes": "As literally stated in hardware/README.md ('5 puentes H L298N, alimentados con 12V externos'); conflicts with the root README.md BOM table value of 3. Flagged, not resolved."
+    }
+  },
+  "pin_mapping": {
+    "value": {
+      "Pulgar": {"ENABLE": "D4", "IN1": "D40", "IN2": "D41", "FSR": "A0"},
+      "Indice": {"ENABLE": "D5", "IN1": "D42", "IN2": "D43", "FSR": "A1"},
+      "Medio":  {"ENABLE": "D6", "IN1": "D44", "IN2": "D45", "FSR": "A2"},
+      "Anular": {"ENABLE": "D7", "IN1": "D46", "IN2": "D47", "FSR": "A3"},
+      "Menique":{"ENABLE": "D8", "IN1": "D48", "IN2": "D49", "FSR": "A4"}
+    },
+    "unit": "Arduino Mega 2560 pin identifiers",
+    "source_path": "README.md#mapeo-de-pines-firmware-principal; hardware/README.md; firmware/tesisNuria/tesisNuria.ino (PIN_ENABLE, PIN_IN1, PIN_IN2, PIN_FSR arrays)",
+    "notes": "Confirmed consistent between README.md, hardware/README.md, and the firmware source arrays."
+  },
+  "mechanical": {
+    "dorso_pla_print_time": {
+      "value": "5h12m",
+      "unit": "hours:minutes (slicer estimate)",
+      "source_path": "hardware/gcode/Dorso_PLA_5h12m.gcode (filename); README.md; hardware/README.md",
+      "notes": "Estimated slicing time for the Dorso V2 part printed in PLA, as encoded in the example G-code file's filename. Not a measured print time, and slicer/printer settings used to generate it are not documented."
+    },
+    "device_mass": {
+      "value": "UNKNOWN",
+      "unit": "g",
+      "source_path": "N/A",
+      "notes": "Not documented anywhere in the repository. See ASSUMPTIONS_GAPS.md item 1."
+    },
+    "device_dimensions": {
+      "value": "UNKNOWN",
+      "unit": "mm",
+      "source_path": "N/A",
+      "notes": "Not documented anywhere in the repository beyond a qualitative statement that the prototype was fit to a specific test subject's hand. See ASSUMPTIONS_GAPS.md item 7."
+    },
+    "range_of_motion_angular": {
+      "value": "UNKNOWN",
+      "unit": "degrees",
+      "source_path": "N/A",
+      "notes": "The system has no angle/position sensor; only the 30 mm linear actuator stroke is documented, with no stated stroke-to-angle transmission ratio. See ASSUMPTIONS_GAPS.md item 8."
+    }
+  }
+}
